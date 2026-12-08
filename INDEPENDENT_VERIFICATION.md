@@ -4,19 +4,19 @@
 
 Each stage followed the same discipline:
 
-1. Hypotheses, acceptance criteria and the case matrix were committed and hashed **before** any simulation ran.
-2. An implementation author ran the campaign and produced an evidence package with SHA-256 manifests.
-3. A separate reviewer worked in its own clean workspace. It used independently downloaded software, verified against the recorded hashes, and its own code. It re-derived the central results and attacked the evidence with mutation and admission challenges.
-4. Findings went back to the author for remediation. The frozen criteria and the historical evidence were never edited. Remediations were added as new commits and re-reviewed.
+1. Hypotheses, acceptance criteria and the case matrix were committed and SHA-256 hashed **before formal campaign execution** (note: in G5, exploratory API probes preceded the formal freeze commit `ce335b1` and informed schema/behaviour records; those probes were not archived — see disclosures below).
+2. An AI implementation agent ran the formal campaign and produced an evidence package with SHA-256 manifests.
+3. A separate AI review agent worked in its own clean workspace using independently downloaded software (verified against recorded wheel hashes) and its own reference code, re-deriving central results and testing the evidence with mutation and admission challenges.
+4. Findings went back to the authoring agent for remediation. Frozen criteria and historical evidence were never edited; remediations were added as new commits and re-reviewed.
 
-**Disclosure of roles.** Implementation and review roles were carried out by separate AI agents working under the direction of VolMax Studio Lab:
+**Disclosure of AI-assisted roles and non-certification.** Implementation and review roles were carried out by separate AI agents working under the direction of VolMax Studio Lab. **This is internal AI-assisted implementation with separate AI-agent verification under a single owner — NOT an external human third-party audit or institutional certification.**
 
-| Stage | Author | Reviewer |
+| Stage | AI Implementation Agent | Separate AI Review Agent |
 |---|---|---|
 | S0 | Astra | Claude (Gate A and its R4/R5 closures) |
-| G5 | Ananke | Claude (Gate B and its closeout) |
+| G5 | Ananke / Antigravity | Claude (Gate B and its closeout) |
 
-Reviewers did not implement the work they reviewed. Acceptance of a baseline for publication is the decision of the human owner of VolMax Studio Lab; review dispositions do not authorise publication by themselves.
+Review agents did not implement the work they reviewed. Acceptance of a baseline for publication is the decision of the human owner of VolMax Studio Lab; review dispositions do not authorise publication by themselves.
 
 ## Dispositions
 
@@ -33,7 +33,7 @@ The two G5 documentation corrections are reflected in this showcase:
 ## What the reviewers re-derived independently
 
 - **S0.** SSC pack voltage was reproduced from an independently written OCV model to ≤ 1.1 × 10⁻¹³ V. The author's ΔRTE was reproduced to ≤ 0.005 pp on 22 cases × 2 PySAM versions. A formula-free fine-step reference agreed within 0.06 pp.
-- **G5.** All 61 campaign traces were reproduced byte for byte. DC attribution was checked by 64-point Gauss–Legendre integration and formula-free Richardson extrapolation (≤ 0.05 pp). AC scaling and every energy-only economic value were checked with separate reviewer code.
+- **G5.** All 61 campaign traces were reproduced byte for byte on the 22 recorded CSV columns and 10 compared catalog scalars (unrecorded SSC arrays such as `I_chargeable`/`P_chargeable` and runtime metadata excluded). DC attribution was checked by 64-point Gauss–Legendre integration and formula-free Richardson extrapolation (≤ 0.05 pp). AC scaling and every energy-only economic value were checked with separate review-agent code.
 - **Evidence integrity (S0 R5).** 32 mutated evidence fixtures were evaluated in two modes each with 0 counterexamples. The fixtures included relabelled failures, rescaled physics and truncated populations. No incomplete population produced a passing result.
 
 ## What failed, and stays failed

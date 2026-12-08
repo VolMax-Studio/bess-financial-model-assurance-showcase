@@ -74,10 +74,18 @@ def fig1():
     a.plot(q / demo.Q_AH * 100, demo.ocv_toy(q), color=REF, lw=2, label="Reference: integral of V(q) dq")
     dq = demo.C_RATE * demo.Q_AH * 60 / 60
     edges = np.append(np.arange(q[0], q[-1], dq), q[-1])
-    for q0, q1 in zip(edges[:-1], edges[1:]):
+    for idx, (q0, q1) in enumerate(zip(edges[:-1], edges[1:])):
         v = demo.ocv_toy(q1)
-        a.fill_between([q0 / demo.Q_AH * 100, q1 / demo.Q_AH * 100], [v, v], [3.25, 3.25],
-                       color=NAT, alpha=0.18, lw=0)
+        q_seg = np.linspace(q0, q1, 80)
+        a.fill_between(
+            q_seg / demo.Q_AH * 100,
+            demo.ocv_toy(q_seg),
+            np.full_like(q_seg, v),
+            color=NAT,
+            alpha=0.28,
+            lw=0,
+            label="Shaded excess: endpoint − reference integration" if idx == 0 else None,
+        )
         a.plot([q0 / demo.Q_AH * 100, q1 / demo.Q_AH * 100], [v, v], color=NAT, lw=2)
     a.plot([], [], color=NAT, lw=2, label="Endpoint: V at end of each 60-min step")
     a.set_xlabel("State of charge during charging (%)")
@@ -197,11 +205,11 @@ def fig4(d):
     ax.set_xlabel("Sell / buy price ratio")
     ax.set_ylabel("Energy-only margin per cycle (€)")
     ax.legend(loc="lower right", fontsize=8.5)
-    ax.set_title("Illustrative economic decision reversal: same battery, same prices",
+    ax.set_title("Illustrative reversal of modelled energy-only margin classification",
                  loc="left", fontsize=12, color=INK)
-    footer(fig, "SAM default preset, 0.25C, hourly, 96 % / 96 %, 0.836 MWh AC charged. Illustrative prices, not market "
-                "data; not an investor loss. Source: G5_REPORT_R1.md §5; Gate B §6.")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    footer(fig, "SAM default preset, 0.25C, hourly, 96 % / 96 %, 0.836 MWh AC charged. Illustrative prices, not market data;\n"
+                "not proof of real-world viable arbitrage or investor loss. Source: Gate B §6; G5_REPORT_R1.md §5.")
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     save(fig, "fig4_decision_reversal")
 
 
@@ -213,16 +221,16 @@ def fig5(d):
     dts = ["60", "15", "5", "1"]
     for case, c, col in sweeps:
         ssc = [d[("dc_sweep", case, c, t)]["DC_RTE_SSC"] for t in dts]
-        refv = d[("dc_sweep", case, c, "60")]["DC_RTE_reference"]
-        gap = [refv - s for s in ssc]
+        refv = [d[("dc_sweep", case, c, t)]["DC_RTE_reference"] for t in dts]
+        gap = [r - s for r, s in zip(refv, ssc)]
         a.plot([int(t) for t in dts], gap, "o-", color=col, lw=2, ms=6, label=f"{LABEL[case]} · {c}C")
     a.set_xscale("log")
     a.set_xticks([1, 5, 15, 60], ["1", "5", "15", "60"])
     a.xaxis.set_minor_formatter(NullFormatter())
     a.invert_xaxis()
     a.set_xlabel("Timestep (min)")
-    a.set_ylabel("Reference DC RTE − SSC DC RTE (pp)")
-    a.set_title("a  DC efficiency gap by timestep", loc="left", fontsize=10.5, color=INK)
+    a.set_ylabel("Trajectory-specific reference − SSC DC RTE (pp)")
+    a.set_title("a  DC endpoint bias by timestep (trajectory-specific ref.)", loc="left", fontsize=10.5, color=INK)
     a.legend(fontsize=7.8, loc="upper right")
     for c, col, mk in (("0.25", REF, "o"), ("0.50", NAT, "s")):
         pts = [(int(t), (d[("break_even", "sam_standalone_default", c, t)]["R_BE_SSC"]
@@ -240,11 +248,11 @@ def fig5(d):
     b.set_ylabel("Break-even premium overstatement (pp)")
     b.set_title("b  Economic overstatement by timestep", loc="left", fontsize=10.5, color=INK)
     b.legend(fontsize=8.5, loc="upper right")
-    fig.suptitle("Resolution sensitivity: the distortion shrinks roughly in proportion to the timestep",
+    fig.suptitle("Resolution sensitivity: trajectory-specific endpoint bias by timestep",
                  x=0.01, ha="left", fontsize=12, color=INK)
-    footer(fig, "Panel a compares each timestep with the reference RTE published for 60 min. "
-                "Source: G5_REPORT_R1.md §3, §5 (a194e27), independently verified (Gate B).")
-    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+    footer(fig, "Panel a uses each timestep's own trajectory-specific reference DC RTE. Literal G5-FINE-REF failed on 3/6 OCV sweeps\n"
+                "(overall OLS slope < 0.95 from terminal-step clipping; local 5→1 min slopes 0.996–0.998). Source: Gate B; G5 a194e27.")
+    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
     save(fig, "fig5_resolution_sensitivity")
 
 

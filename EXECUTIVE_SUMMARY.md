@@ -14,31 +14,31 @@ We took a known, publicly reported numerical issue in the battery model of the o
 | Tested scenario: SAM default standalone battery preset, hourly timestep, 96 % / 96 % conversion | 0.25C | 0.50C |
 |---|---|---|
 | AC round-trip efficiency understated by | 2.97 pp | 4.63 pp |
-| Break-even sell/buy price ratio overstated by | 3.33 % | 5.30 % |
-| Break-even sell-price premium overstated by | 42.2 % | 66.8 % |
+| Break-even sell/buy price ratio (reference → SSC) | 1.0857 → 1.1218 (+3.33 %) | 1.0861 → 1.1437 (+5.30 %) |
+| Break-even sell-price premium (reference → SSC) | 8.57 % → 12.18 % (+3.62 pp; +42.2 % rel.) | 8.61 % → 14.37 % (+5.75 pp; +66.8 % rel.) |
 
-The sell-price premium is the margin a project needs above its purchase price just to recover conversion losses. A 66.8 % overstatement means the model asks for a spread of 14.37 % where 8.61 % would be model-consistent.
+The sell-price premium is the energy-only spread a cycle needs above its purchase price just to recover conversion losses. At 0.50C the native model asks for a 14.37 % premium where 8.61 % is model-consistent (+5.75 pp absolute, +66.8 % relative); at 0.25C it asks for 12.18 % vs 8.57 % (+3.62 pp absolute, +42.2 % relative).
 
-**Decision impact (illustrative):** buy at 50 €/MWh, sell at 55 €/MWh, one cycle of 0.836 MWh charged at 0.25C. Model-consistent accounting: **+0.55 €**. Native simulator accounting: **−0.81 €**. Any price ratio between 1.0857 and 1.1218 flips sign in the same way.
+**Modelled classification impact (illustrative):** buy at 50 €/MWh, sell at 55 €/MWh, one cycle of 0.836 MWh AC charged at 0.25C. Model-consistent accounting: **+0.55 €**. Native simulator accounting: **−0.81 €**. Any price ratio in `[1.0857, 1.1218)` reverses the modelled energy-only margin classification in the same way (this is not proof of real-world viable arbitrage).
 
 ## What this means for a decision maker
 
-- A screening model can **reject viable arbitrage** or misstate break-even thresholds without any visible error.
-- The effect is **systematic and directional**, so it does not average out across a portfolio of runs.
-- It is **timestep-dependent**: moving from hourly to 15-minute resolution removes most, not all, of it. Results computed at different resolutions are not directly comparable.
-- It was invisible to version comparison: two PySAM releases agree to the last byte.
+- A screening model can **reverse a modelled energy-only arbitrage margin classification** or misstate break-even thresholds without any visible warning.
+- Across the tested rising-OCV closed cycles, the effect is **systematic and directional** (not zero-mean noise). Magnitudes depend on preset, C-rate, timestep and SOC window; no claim is made for arbitrary untested portfolios or dispatch regimes.
+- It is **timestep-dependent**: moving from hourly to 15-minute resolution removes most, not all, of the tested distortion. Results computed at different resolutions are not directly comparable.
+- It was invisible to version comparison across the recorded G5 outputs: PySAM 8.0.0 and 7.1.1.post1 produce byte-identical results on all 22 recorded G5 trace columns and 10 compared catalog scalars (61/61 traces; unrecorded SSC arrays and runtime metadata excluded; in S0, energy columns matched while 68 of 462 trace pairs differed in charge-limit outputs).
 
 ## What this does not mean
 
-- No investor, fund or project is shown to have lost money.
-- No physical battery was tested; the reference is the simulator's own voltage model, integrated exactly.
+- No investor, fund or project is shown to have lost money, and no real-world trade is shown to be commercially viable.
+- No physical battery was tested; the reference is SSC's own parameterised OCV equation evaluated via independently checked numerical references (closed-form antiderivative verified against 64-point Gauss–Legendre quadrature and formula-free Richardson extrapolation).
 - No NPV, IRR, fees, degradation or availability are modelled.
 - The magnitudes apply to the tested presets, C-rates, timesteps and SOC windows only.
 
 ## Why the result can be trusted as far as it goes
 
-- Hypotheses and acceptance criteria were frozen in version control **before** any simulation.
-- Separate reviewers re-derived the central numbers with their own code and independently downloaded software.
+- Formal campaign execution followed a version-controlled SHA-256 freeze of hypotheses, acceptance criteria and case matrices (note: in G5, exploratory API probes preceded the formal freeze and informed schema/behaviour records; those probes were not archived).
+- Implementation and verification were performed by separate AI agents under VolMax Studio Lab direction, with the review agent re-deriving central numbers using independent code and independently downloaded software (internal AI-agent verification, not an external human audit or institutional certification).
 - Failed criteria are reported as failures (three in G5), and every limitation travels with the claim.
 - Every public number traces to a committed source: [CLAIM_TO_EVIDENCE_MATRIX.md](CLAIM_TO_EVIDENCE_MATRIX.md).
 

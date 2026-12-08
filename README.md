@@ -4,7 +4,7 @@
 
 Investment decisions on battery storage are increasingly made from simulation output: round-trip efficiency, energy throughput, and the price spread a project needs before it earns anything. If the simulator counts energy imperfectly, every number built on top of it inherits the error. That error does not have to be large to matter.
 
-This repository shows one concrete case, quantified end to end and checked by an independent reviewer.
+This repository shows one concrete case, quantified end to end via AI-assisted implementation and verified by a separate AI review agent under VolMax Studio Lab direction (not an external human audit or institutional certification; see [INDEPENDENT_VERIFICATION.md](INDEPENDENT_VERIFICATION.md)).
 
 ![Illustrative decision reversal](figures/fig4_decision_reversal.png)
 
@@ -18,24 +18,24 @@ In one tested configuration (SAM's default standalone battery preset, 0.5C, hour
 |---|---|
 | AC round-trip efficiency | **−4.63 percentage points** below the model-consistent value |
 | Break-even sell/buy price ratio | **+5.30 %** higher than it should be (1.0861 → 1.1437) |
-| Break-even sell-price premium | **+66.8 %** higher (8.61 % → 14.37 % above the buy price) |
+| Break-even sell-price premium | **+5.75 pp (+66.8 % relative)** higher (8.61 % → 14.37 % above the buy price) |
 
-At 0.25C the same preset shows −2.97 pp, +3.33 % and +42.2 %. A trade bought at 50 €/MWh and sold at 55 €/MWh earns **+0.55 €** per cycle under model-consistent accounting and **−0.81 €** under the simulator's native accounting: a positive decision becomes a negative one.
+At 0.25C the same preset shows −2.97 pp AC RTE, +3.33 % break-even ratio inflation (1.0857 → 1.1218), and **+3.62 pp (+42.2 % relative)** sell-price premium inflation (8.57 % → 12.18 %). For an illustrative energy-only trade bought at 50 €/MWh and sold at 55 €/MWh (0.836 MWh AC charged), the modelled energy-only margin classification reverses from **+0.55 €** (model-consistent accounting) to **−0.81 €** (native simulator accounting). This illustrates a sign reversal in modelled energy-only margin classification, not proof of real-world viable arbitrage.
 
 These numbers describe a **modelled scenario**, not actual losses incurred by any investor or project. See [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Why it matters
 
 - **Efficiency is an input to everything else.** Arbitrage revenue, warranty headroom, degradation budgets and debt sizing all depend on how much energy comes back out.
-- **The distortion is systematic, not random.** It always lowers reported efficiency and always raises the apparent break-even spread. It scales with the timestep: 15-minute steps cut it by roughly two thirds to three quarters, but do not remove it.
-- **It hides in plain sight.** The simulator runs without warnings, the outputs look plausible, and two widely used PySAM releases (8.0.0 and 7.1.1.post1) produce byte-identical results.
+- **Within the tested closed cycles with monotonically rising OCV, the distortion is systematic and directional.** In every tested rising-OCV regime it lowers reported efficiency and raises the apparent energy-only break-even spread; moving from 60-minute to 15-minute steps cuts the tested hourly distortion by roughly two thirds to three quarters, but does not remove it. No claim is made for arbitrary untested portfolios or non-monotonic dispatch regimes.
+- **It hides in plain sight.** The simulator runs without warnings, the outputs look plausible, and two widely used PySAM releases (8.0.0 and 7.1.1.post1) produce byte-identical results across all 22 recorded G5 trace columns and 10 compared catalog scalars (61/61 traces; unrecorded SSC arrays and runtime metadata excluded; in S0, energy columns matched while 68 of 462 trace pairs differed in `I_chargeable_A` / `P_chargeable_kW`).
 
 ## How it was verified
 
-The work was run as a staged evidence process with frozen acceptance criteria and separation between authors and reviewers:
+The work was run as a staged evidence process with frozen acceptance criteria and separation between AI authoring and AI review agents under VolMax Studio Lab direction (internal AI-agent verification, not an external human audit or institutional certification):
 
-1. **S0 — mechanism.** 425 isolated closed charge/discharge cycles in SSC's cell-level model, compared with an independent analytical and quadrature reference. Accepted after five rounds of independent review.
-2. **G5 — system propagation.** 63 pre-registered cases in SSC's standalone battery system model, covering DC and AC efficiency, auxiliary loads, timestep and energy-only economics. Verified with limitations by an independent reviewer who re-derived the results with separate code.
+1. **S0 — mechanism.** 463 frozen cases per environment (442 completed executions, 1 expected rejection, 20 low-SOC power-limit stalls); 425 extended isolated closed cycles (417 unique trajectories + 8 duplicated C5-`iso` traces), containing the 257-case frozen `G4-ATTR` attribution population, checked against independently verified analytical and quadrature references. Accepted after five rounds of separate AI-agent review.
+2. **G5 — system propagation.** 63 pre-registered cases in SSC's standalone battery system model (formal campaign execution followed the freeze; exploratory API probes preceded it and were not archived), covering DC and AC efficiency, auxiliary loads, timestep and energy-only economics. Verified with limitations by a separate AI review agent using independent code.
 
 Negative controls behave as they should: with a constant open-circuit voltage the distortion is exactly zero. Three pre-registered criteria **failed** and are reported as failures, not reworded. Details: [INDEPENDENT_VERIFICATION.md](INDEPENDENT_VERIFICATION.md).
 

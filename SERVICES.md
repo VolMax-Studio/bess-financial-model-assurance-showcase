@@ -17,12 +17,12 @@ VolMax Studio Lab is an independent assurance provider for the numerical and fin
 | **Model assurance review** | An independent check of a battery, dispatch or financial model against its own stated physics and accounting. Results: findings, severity and reproducible evidence. |
 | **Numerical sensitivity audit** | Quantification of how timestep, integration scheme, efficiency boundaries and presets move the figures your decision depends on. |
 | **Decision-impact analysis** | Translation of numerical findings into break-even thresholds and decision reversals, with explicit scope limits. |
-| **Pre-registered verification** | Hypotheses and acceptance criteria frozen before execution, separation between author and reviewer, and an audit trail you can hand to a lender. |
+| **Pre-registered verification** | Hypotheses and acceptance criteria frozen before formal campaign execution, separation between authoring and verification workflows, and a reproducible audit trail. |
 
 ## How we work
 
-- Frozen acceptance criteria before execution; failures are reported, not reworded.
-- Independent reproduction with separately obtained software and our own reference code.
+- Frozen acceptance criteria before formal campaign execution; failures are reported, not reworded.
+- Independent reproduction with separately obtained software and separate reference code (AI-assisted workflows under VolMax Studio Lab direction; not institutional certification).
 - Claims are bounded by evidence: every number traces to a committed source.
 - We verify models. We do not give investment advice.
 

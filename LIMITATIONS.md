@@ -4,7 +4,7 @@ Read every number in this repository with these boundaries.
 
 ## What the evidence is
 
-1. **Numerical consistency, not physical validation.** The reference is SSC's own voltage model integrated exactly. No laboratory cell or field system was measured. The finding is that SSC's energy accounting is inconsistent with SSC's own model.
+1. **Numerical consistency, not physical validation.** The reference is SSC's own parameterised OCV equation evaluated via independently checked numerical references (closed-form antiderivative checked against 64-point Gauss–Legendre quadrature and formula-free fine-step Richardson extrapolation). No laboratory cell or field system was measured. The finding is that SSC's energy accounting is inconsistent with SSC's own voltage model.
 2. **Presets are equations, not chemistries.** SAM's "LFPGraphite", "NMCGraphite", "LFP" and "NMC" presets are parameterised open-circuit-voltage equations. The LFPGraphite preset in particular is not LFP-like. The flat 3.2 V curve is a synthetic, unvalidated control.
 3. **Tested regimes only.**
    - SOC windows: 10–90 % (S0 also 0–100 %).
@@ -31,7 +31,7 @@ Read every number in this repository with these boundaries.
     - G5: G5-ORACLE, G5-FINE-REF and G5-TRAJ-MATCH FAIL.
 11. **S0 workspace kernel isolation** is independently unverified (host security policy prevented the sandbox from running; the launcher failed closed).
 12. **S0 fresh-mode coverage** excludes 20 incomplete cases per environment (SSC low-SOC power-limit stalls, preserved as failures).
-13. **Reviewer independence** is organisational: reviewers were separate AI agents that did not author the work they reviewed. They operated under the same owner.
+13. **AI-assisted implementation and verification.** Authoring and verification were carried out by separate AI agents operating under the same owner (VolMax Studio Lab). This is internal AI-agent separation, not an external human third-party audit or institutional certification.
 
 ## What this repository does not contain
 
