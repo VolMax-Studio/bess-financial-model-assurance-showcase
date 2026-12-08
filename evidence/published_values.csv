@@ -1,0 +1,73 @@
+series,case,c_rate,dt_min,quantity,value,unit,source
+dc_sweep,sam_standalone_default_R0,0.25,60,DC_RTE_SSC,96.777,%,G5_REPORT_R1.md s3 (a194e27); Gate B b_indep.py
+dc_sweep,sam_standalone_default_R0,0.25,15,DC_RTE_SSC,99.135,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0,0.25,5,DC_RTE_SSC,99.693,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0,0.25,1,DC_RTE_SSC,99.938,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0,0.25,60,DC_RTE_reference,100.000,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0.002,0.50,60,DC_RTE_SSC,94.877,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0.002,0.50,15,DC_RTE_SSC,98.264,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0.002,0.50,5,DC_RTE_SSC,99.276,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0.002,0.50,1,DC_RTE_SSC,99.762,%,G5_REPORT_R1.md s3
+dc_sweep,sam_standalone_default_R0.002,0.50,60,DC_RTE_reference,99.903,%,G5_REPORT_R1.md s3
+dc_sweep,sam_lfp_shipped,0.25,60,DC_RTE_SSC,97.334,%,G5_REPORT_R1.md s3
+dc_sweep,sam_lfp_shipped,0.25,15,DC_RTE_SSC,99.123,%,G5_REPORT_R1.md s3
+dc_sweep,sam_lfp_shipped,0.25,5,DC_RTE_SSC,99.670,%,G5_REPORT_R1.md s3
+dc_sweep,sam_lfp_shipped,0.25,1,DC_RTE_SSC,99.892,%,G5_REPORT_R1.md s3
+dc_sweep,sam_lfp_shipped,0.25,60,DC_RTE_reference,99.952,%,G5_REPORT_R1.md s3
+dc_sweep,sam_nmc_shipped,0.25,60,DC_RTE_SSC,96.537,%,G5_REPORT_R1.md s3
+dc_sweep,sam_nmc_shipped,0.25,15,DC_RTE_SSC,98.987,%,G5_REPORT_R1.md s3
+dc_sweep,sam_nmc_shipped,0.25,5,DC_RTE_SSC,99.627,%,G5_REPORT_R1.md s3
+dc_sweep,sam_nmc_shipped,0.25,1,DC_RTE_SSC,99.885,%,G5_REPORT_R1.md s3
+dc_sweep,sam_nmc_shipped,0.25,60,DC_RTE_reference,99.953,%,G5_REPORT_R1.md s3
+dc_sweep,flat_lfp_3v2_unvalidated,0.25,60,DC_RTE_SSC,98.654,%,G5_REPORT_R1.md s3
+dc_sweep,flat_lfp_3v2_unvalidated,0.25,15,DC_RTE_SSC,99.087,%,G5_REPORT_R1.md s3
+dc_sweep,flat_lfp_3v2_unvalidated,0.25,5,DC_RTE_SSC,99.213,%,G5_REPORT_R1.md s3
+dc_sweep,flat_lfp_3v2_unvalidated,0.25,1,DC_RTE_SSC,99.270,%,G5_REPORT_R1.md s3
+dc_sweep,flat_lfp_3v2_unvalidated,0.25,60,DC_RTE_reference,99.333,%,G5_REPORT_R1.md s3
+dc_bias,sam_standalone_default_R0,0.25,60,delta_DC_RTE,-3.2228,pp,G5_REPORT_R1.md s3; Gate B 64-pt Gauss-Legendre
+dc_bias,sam_standalone_default_R0.002,0.25,60,delta_DC_RTE,-3.2210,pp,G5_REPORT_R1.md s3
+dc_bias,sam_standalone_default_R0.002,0.50,60,delta_DC_RTE,-5.0258,pp,G5_REPORT_R1.md s3
+dc_bias,sam_lfp_shipped,0.25,60,delta_DC_RTE,-2.6174,pp,G5_REPORT_R1.md s3
+dc_bias,sam_nmc_shipped,0.25,60,delta_DC_RTE,-3.4159,pp,G5_REPORT_R1.md s3
+dc_bias,sam_nmc_shipped,0.50,60,delta_DC_RTE,-6.115,pp,G5_REPORT_R1.md s3 (single-step control)
+dc_bias,flat_lfp_3v2_unvalidated,0.25,60,delta_DC_RTE,-0.6785,pp,G5_REPORT_R1.md s3
+dc_bias,const_ocv_R0_control,0.25,60,delta_DC_RTE,0.0,pp,G5_REPORT_R1.md s2 G5-CTRL
+ac_bias,sam_standalone_default,0.25,60,delta_AC_RTE,-2.968,pp,G5_REPORT_R1.md summary item 2 (96%/96%)
+ac_bias,sam_standalone_default,0.50,60,delta_AC_RTE,-4.632,pp,G5_REPORT_R1.md summary item 2 (96%/96%)
+break_even,CTRL_const_ocv_R0_nonideal96,0.25,60,R_BE_reference,1.085069,ratio,G5_REPORT_R1.md s5
+break_even,CTRL_const_ocv_R0_nonideal96,0.25,60,R_BE_SSC,1.085069,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,60,R_BE_reference,1.085672,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,60,R_BE_SSC,1.121825,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,15,R_BE_reference,1.085685,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,15,R_BE_SSC,1.095151,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,5,R_BE_reference,1.085695,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.25,5,R_BE_SSC,1.089033,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.50,60,R_BE_reference,1.086125,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.50,60,R_BE_SSC,1.143659,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.50,15,R_BE_reference,1.086278,ratio,G5_REPORT_R1.md s5
+break_even,sam_standalone_default,0.50,15,R_BE_SSC,1.104238,ratio,G5_REPORT_R1.md s5
+break_even,sam_lfp_shipped,0.25,60,R_BE_reference,1.085594,ratio,G5_REPORT_R1.md s5
+break_even,sam_lfp_shipped,0.25,60,R_BE_SSC,1.114787,ratio,G5_REPORT_R1.md s5
+break_even,sam_lfp_shipped,0.25,15,R_BE_reference,1.085634,ratio,G5_REPORT_R1.md s5
+break_even,sam_lfp_shipped,0.25,15,R_BE_SSC,1.094668,ratio,G5_REPORT_R1.md s5
+break_even,sam_nmc_shipped,0.25,60,R_BE_reference,1.085576,ratio,G5_REPORT_R1.md s5
+break_even,sam_nmc_shipped,0.25,60,R_BE_SSC,1.123989,ratio,G5_REPORT_R1.md s5
+break_even,sam_nmc_shipped,0.25,15,R_BE_reference,1.085604,ratio,G5_REPORT_R1.md s5
+break_even,sam_nmc_shipped,0.25,15,R_BE_SSC,1.096177,ratio,G5_REPORT_R1.md s5
+break_even,flat_lfp_3v2_unvalidated,0.25,60,R_BE_reference,1.092355,ratio,G5_REPORT_R1.md s5
+break_even,flat_lfp_3v2_unvalidated,0.25,60,R_BE_SSC,1.099868,ratio,G5_REPORT_R1.md s5
+break_even,flat_lfp_3v2_unvalidated,0.25,15,R_BE_reference,1.092752,ratio,G5_REPORT_R1.md s5
+break_even,flat_lfp_3v2_unvalidated,0.25,15,R_BE_SSC,1.095070,ratio,G5_REPORT_R1.md s5
+example,sam_standalone_default,0.25,60,E_AC_in,0.836,MWh,G5_REPORT_R1.md s5; Gate B s6
+example,sam_standalone_default,0.25,60,p_buy,50,EUR/MWh (illustrative),G5_REPORT_R1.md s5
+example,sam_standalone_default,0.25,60,p_sell,55,EUR/MWh (illustrative),G5_REPORT_R1.md s5
+example,sam_standalone_default,0.25,60,margin_reference,0.55,EUR,G5_REPORT_R1.md s5
+example,sam_standalone_default,0.25,60,margin_SSC,-0.81,EUR,G5_REPORT_R1.md s5
+s0_range,M1_SAM_LFPGraphite_preset,0.20-1.00,60,delta_DC_RTE_min,-2.20,pp,Independent Gate A report s5 (10-90% SOC)
+s0_range,M1_SAM_LFPGraphite_preset,0.20-1.00,60,delta_DC_RTE_max,-11.05,pp,Independent Gate A report s5
+s0_range,M1_SAM_LFPGraphite_preset,0.20-1.00,15,delta_DC_RTE_min,-0.63,pp,Independent Gate A report s5
+s0_range,M1_SAM_LFPGraphite_preset,0.20-1.00,15,delta_DC_RTE_max,-2.91,pp,Independent Gate A report s5
+s0_range,M2_SAM_NMCGraphite_preset,0.20-1.00,60,delta_DC_RTE_min,-2.95,pp,Independent Gate A report s5
+s0_range,M2_SAM_NMCGraphite_preset,0.20-1.00,60,delta_DC_RTE_max,-11.98,pp,Independent Gate A report s5
+s0_range,M2_SAM_NMCGraphite_preset,0.20-1.00,15,delta_DC_RTE_min,-0.76,pp,Independent Gate A report s5
+s0_range,M2_SAM_NMCGraphite_preset,0.20-1.00,15,delta_DC_RTE_max,-3.60,pp,Independent Gate A report s5
